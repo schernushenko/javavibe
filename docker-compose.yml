@@ -2,7 +2,7 @@ version: '3.8'
 services:
   kafka:
     image: apache/kafka:3.7.0
-    container_name: kafka-kraft
+    container_name: kafka-kraft-01
     ports:
       - "9092:9092" # Порт для доступа с вашего компьютера (Spring Boot)
     networks:
@@ -30,7 +30,7 @@ services:
 
   kafka-ui:
     image: provectuslabs/kafka-ui:latest
-    container_name: kafka-ui
+    container_name: kafka-ui-01
     ports:
       - "8081:8080"
     networks:
@@ -44,7 +44,7 @@ services:
 
   redis:
     image: redis:7.2-alpine
-    container_name: redis-cache
+    container_name: redis-cache-01
     ports:
       - "6379:6379"
     networks:
