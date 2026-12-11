@@ -29,7 +29,7 @@ public class LoadTestController {
         long startTime = System.currentTimeMillis();
 
         for (int i = 0; i < totalRequests; i++) {
-            final int userId = i;
+            final int userId = i % 100;
             executor.submit(() -> {
                 try {
                     restTemplate.postForEntity(url + userId + "@test.com", null, String.class);

@@ -41,7 +41,7 @@ public class FlashSaleController {
                 email
         );
 
-        kafkaTemplate.send(TOPIC, event);
+        kafkaTemplate.send(TOPIC, email, event);
 
         // 3. Возвращаем успех пользователю (БД запишется потом)
         return ResponseEntity.ok("SUCCESS! Заказ в обработке для " + email);
