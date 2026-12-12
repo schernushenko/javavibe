@@ -3,9 +3,10 @@ spring:
     name: JavaVibeOllamaTest
   data:
     redis:
-      host: localhost
+      host: redis
       port: 6379
   kafka:
+    bootstrap-servers: kafka:29092   # внутренний listener Kafka
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer

@@ -1,5 +1,19 @@
 version: '3.8'
 services:
+  app:
+    build: .
+    container_name: java-vibe-app
+    ports:
+      - "8082:8080"
+    depends_on:
+      - kafka
+      - redis
+    environment:
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: 6379
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+    networks:
+      - kafka-network
   kafka:
     image: apache/kafka:3.7.0
     container_name: kafka-kraft-01
