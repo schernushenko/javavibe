@@ -24,7 +24,7 @@ public class LoadTestController {
         ExecutorService executor = Executors.newFixedThreadPool(threadPoolSize);
         CountDownLatch latch = new CountDownLatch(totalRequests);
         RestTemplate restTemplate = new RestTemplate();
-        String url = "http://localhost:8080/api/flash-sale/buy?email=user_";
+        String url = "http://java-vibe-service:8080/api/flash-sale/buy?email=user_";
 
         long startTime = System.currentTimeMillis();
 

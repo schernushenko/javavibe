@@ -8,6 +8,7 @@ public class JavaVibeOllamaTestApplication {
 
     public static void main(String[] args) {
         SpringApplication.run(JavaVibeOllamaTestApplication.class, args);
+
     }
 
 }

@@ -6,7 +6,7 @@ spring:
       host: redis
       port: 6379
   kafka:
-    bootstrap-servers: kafka:29092   # внутренний listener Kafka
+    bootstrap-servers: kafka-service:9092   # внутренний listener Kafka
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
@@ -17,6 +17,10 @@ spring:
       value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
       properties:
         spring.json.trusted.packages: "com.csv.javavibe.dto"
+    template:
+      observation-enabled: true # <-- Включает трассировку для продюсера
+    listener:
+      observation-enabled: true # <-- Включает трассировку для консьюмера
   topic:
     name: orders-topic # оставляем для старого кода
 
@@ -27,3 +31,10 @@ logging:
   level:
     org.springframework.kafka: DEBUG
     com.csv.javavibe: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - [traceId=%X{traceId:-}, spanId=%X{spanId:-}] %msg%n"
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0
