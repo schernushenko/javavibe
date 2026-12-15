@@ -4,7 +4,7 @@ services:
     build: .
     container_name: java-vibe-app
     ports:
-      - "8080:8080"
+      - "8083:8080"
     depends_on:
       - kafka
       - redis
@@ -66,6 +66,39 @@ services:
     command: redis-server --appendonly yes
     volumes:
       - redis_data:/data
+
+  prometheus:
+    image: prom/prometheus:v2.44.0
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    networks:
+      - kafka-network
+    depends_on:
+      - app
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.11.3
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+    ports:
+      - "9200:9200"
+    networks:
+      - kafka-network
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.11.3
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+    ports:
+      - "5601:5601"
+    networks:
+      - kafka-network
+    depends_on:
+      - elasticsearch
 
 networks:
   kafka-network:
